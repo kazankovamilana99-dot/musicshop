@@ -1,5 +1,4 @@
-﻿using Microsoft.VisualBasic.ApplicationServices;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -70,7 +69,7 @@ namespace MusicShop.Services
             var user = await _db.Users.FirstOrDefaultAsync(u => u.Login == login && u.PasswordHash == hash);
 
             if (user == null)
-                return (false, "Неверный логин или ппароль", null);
+                return (false, "Неверный логин или пароль", null);
 
             return (true, "Успешный вход", user);
         }
