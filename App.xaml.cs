@@ -18,10 +18,12 @@ namespace MusicShop;
             var sc = new ServiceCollection();
 
             sc.AddDbContext<AppDbContext>();
+
             sc.AddSingleton<AuthService>();
             sc.AddSingleton<AudioService>();
+            sc.AddSingleton<CsvExportService>();
 
-            Services = sc.BuildServiceProvider();
+        Services = sc.BuildServiceProvider();
 
             using (var scope = Services.CreateScope())
             {
