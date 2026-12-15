@@ -19,6 +19,6 @@ namespace MusicShop.Models
         [Required, MaxLength(100)]
         public string Email {  get; set; } = string.Empty;
         public DateTime RegisteredAt { get; set; } = DateTime.Now;
-        public ICollection<Purchase> Purchase { get; set; } = new List<Purchase>();
+        public ICollection<Purchase> Purchases { get; set; } = new List<Purchase>();
     }
 }
