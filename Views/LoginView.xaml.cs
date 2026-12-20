@@ -26,8 +26,11 @@ public partial class LoginView : UserControl
         InitializeComponent();
     }
 
-    private void PasswordBox_PasswordChanged(object sender, System.EventArgs e)
+    private void PasswordBox_PasswordChanged(object sender, RoutedEvent e)
     {
-        //добавить условия если для пароля     
+        if (DataContext is LoginViewModel vm)
+        {
+            vm.Password = PasswordBox.Password;
+        }
     }
 }
