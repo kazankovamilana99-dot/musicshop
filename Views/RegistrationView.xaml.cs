@@ -28,7 +28,7 @@ namespace MusicShop.Views
 
         private void PasswordBox_PasswordChanged(object sender, System.Windows.RoutedEventArgs e)
         {
-            if (DataContext is RegistrationView vm)
+            if (DataContext is RegistrationViewModel vm)
             {
                 vm.Password = PasswordBox.Password;
             }
