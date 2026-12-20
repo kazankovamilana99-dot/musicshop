@@ -22,7 +22,7 @@ public partial class HistoryViewModel : BaseViewModel
 
     public ObservableCollection<Purchase> Purchases { get; } = new();
 
-    public HistoryViewModel(AppDbContext db, CsvExportService csv, int userId, ObservableCollection<Purchase> purchases)
+    public HistoryViewModel(AppDbContext db, CsvExportService csv, int userId)
     {
         _db = db;
         _csv = csv;
