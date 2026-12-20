@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 
 namespace MusicShop.Views
 {
+    
     /// <summary>
     /// Логика взаимодействия для CatalogView.xaml
     /// </summary>
@@ -26,3 +27,4 @@ namespace MusicShop.Views
         }
     }
 }
+//изменение
