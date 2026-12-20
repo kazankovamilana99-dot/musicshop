@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid>
-        <Border Width="350" Padding="20" Background="White" CornerRadius="10"
+        <Border Width="350" Padding="20" Background="AliceBlue" CornerRadius="10"
                 VerticalAlignment="Center" HorizontalAlignment="Center">
             <StackPanel>
             <TextBlock Text="Вход в систему" FontSize="22" FontWeight="Bold"
