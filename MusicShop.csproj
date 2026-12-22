@@ -38,5 +38,9 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
 	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="MusicShop.Tests\**\*.cs" />
+	</ItemGroup>
 	
 </Project>
