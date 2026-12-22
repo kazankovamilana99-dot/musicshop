@@ -10,6 +10,10 @@ namespace MusicShop.Data;
 
 public class AppDbContext : DbContext
 {
+    public AppDbContext() { } //для теста
+    public AppDbContext(DbContextOptions options) : base(options) { }
+    
+  
     public DbSet<User> Users => Set<User>();
     public DbSet<Instrument> Instruments => Set<Instrument>();
     public DbSet<Purchase> Purchases => Set<Purchase>();
@@ -17,6 +21,11 @@ public class AppDbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlite("Data Source=musicshop.db");
+
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlite("Data Source=musicshop.db");
+        }
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
