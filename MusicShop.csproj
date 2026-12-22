@@ -27,16 +27,7 @@
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
   </ItemGroup>
 
- 
 
-	
-	
-	<PropertyGroup>
-		<OutputGroup>WinExe</OutputGroup>
-		<TargetFramework>net8.0-windows</TargetFramework>
-		<Nullable>enable</Nullable>
-		<UseWPF>true</UseWPF>
-	</PropertyGroup>
 
 	<ItemGroup>
 		<Content Include="Assets\Audio\*.mp3">
@@ -46,4 +37,5 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
 	</ItemGroup>
+	
 </Project>

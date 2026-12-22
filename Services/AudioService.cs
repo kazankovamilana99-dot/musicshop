@@ -20,7 +20,11 @@ namespace MusicShop.Services
         {
             Stop();
 
-            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Assets", "Audio", fileName);
+            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                "Assets", "Audio", fileName);
+
+            //отладка
+            //System.Windows.MessageBox.Show($"Проверено: {path}\nСуществует: {File.Exists(path)}");
 
             if (!File.Exists(path) )
                 throw new FileNotFoundException($"Аудиофайл не найден: {path}");
