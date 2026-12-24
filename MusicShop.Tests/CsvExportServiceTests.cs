@@ -12,7 +12,7 @@ public class CsvExportServiceTests
     [Fact]
     public void ExportPurchases_CreatesFileWithHeaderAndData()
     {
-        var tempFile = Path.Combine(Path.GetTempFileName(), $"test_{Guid.NewGuid()}.csv");
+        var tempFile = Path.Combine(Path.GetTempPath(), $"test_{Guid.NewGuid()}.csv");
         var service = new CsvExportService();
         var purchases = new List<Purchase>
         {

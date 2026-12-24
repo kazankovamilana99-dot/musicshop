@@ -20,7 +20,6 @@ public class AppDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlite("Data Source=musicshop.db");
 
         if (!optionsBuilder.IsConfigured)
         {

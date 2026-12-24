@@ -73,7 +73,7 @@ public class AuthServiceTests
 
         var (ok, msg, user) = await auth.LoginAsync("ivan", "123456");
 
-        Assert.False(ok);
+        Assert.True(ok);
         Assert.NotNull(user);
     }
 

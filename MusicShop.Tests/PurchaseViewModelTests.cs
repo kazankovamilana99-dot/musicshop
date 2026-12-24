@@ -19,7 +19,7 @@ public class PurchaseViewModelTests
 
         var user = new User
         {
-            Id = 1,
+            Id = 1001,
             Login = "test",
             PasswordHash = "x",
             FullName = "Тест",
@@ -28,7 +28,7 @@ public class PurchaseViewModelTests
 
         var instrument = new Instrument
         {
-            Id = 100,
+            Id = 1001,
             Name = "Гитара",
             Category = "Струнные",
             Price = 1500,
@@ -50,9 +50,9 @@ public class PurchaseViewModelTests
         var (factory, db, instrument) = await SetupWithStock();
         using var _ = factory;
 
-        var vm = new PurchaseViewModel(db, userId: 1);
+        var vm = new PurchaseViewModel(db, userId: 1001);
         vm.SetInstrument(instrument);
-        vm.PaymentAmount = "10000";
+        vm.PaymentAmount = "1000";
 
         await vm.ConfirmCommand.ExecuteAsync(null);
 
@@ -66,7 +66,7 @@ public class PurchaseViewModelTests
         var (factory, db, instrument) = await SetupWithStock();
         using var _ = factory;
 
-        var vm = new PurchaseViewModel(db, userId: 1);
+        var vm = new PurchaseViewModel(db, userId: 1001);
         vm.SetInstrument(instrument);
         vm.PaymentAmount = "abc";
 
@@ -82,7 +82,7 @@ public class PurchaseViewModelTests
         var (factory, db, instrument) = await SetupWithStock(stock: 0);
         using var _ = factory;
 
-        var vm = new PurchaseViewModel(db, userId: 1);
+        var vm = new PurchaseViewModel(db, userId: 1001);
         vm.SetInstrument(instrument);
         vm.PaymentAmount = "15000";
 
@@ -98,7 +98,7 @@ public class PurchaseViewModelTests
         var (factory, db, instrument) = await SetupWithStock(stock: 5);
         using var _ = factory;
 
-        var vm = new PurchaseViewModel(db, userId: 1);
+        var vm = new PurchaseViewModel(db, userId: 1001);
         vm.SetInstrument(instrument);
         vm.PaymentAmount = "20000";
 

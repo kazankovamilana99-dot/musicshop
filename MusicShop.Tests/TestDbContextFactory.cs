@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using MusicShop.Data; 
@@ -11,19 +7,25 @@ namespace MusicShop.Tests;
 
 public class TestDbContextFactory : IDisposable
 {
-    private readonly SqliteConnection _connection;
+    private readonly SqliteConnection _keepAlive;
     private readonly DbContextOptions<AppDbContext> _options;
 
     public TestDbContextFactory()
     {
-        _connection = new SqliteConnection("Filename=:memory:");
-        _connection.Open();
+        //_connection = new SqliteConnection("Filename=:memory:");
+        //_connection.Open();
+        
+        var connectionString = $"Data Source=file:memdb{Guid.NewGuid():N}?mode=memory&cache=shared";
+
+        _keepAlive = new SqliteConnection(connectionString) ;
+        _keepAlive.Open();
 
         _options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite(_connection)
+            .UseSqlite(connectionString)
             .Options;
 
         using var context = new AppDbContext(_options);
+        //context.Database.OpenConnection();
         context.Database.EnsureCreated();
     }
 
@@ -31,6 +33,6 @@ public class TestDbContextFactory : IDisposable
 
     public void Dispose()
     {
-        _connection.Dispose();
+        _keepAlive.Dispose();
     }
 }

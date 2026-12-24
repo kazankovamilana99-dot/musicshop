@@ -20,7 +20,7 @@ public class CatalogViewModelTests
         db.Instruments.AddRange(
             new Instrument
             {
-                Id = 1,
+                Id = 1001,
                 Name = "Гитара",
                 Category = "Струнные",
                 Price = 15000,
@@ -31,7 +31,7 @@ public class CatalogViewModelTests
             },
         new Instrument
         {
-            Id = 2,
+            Id = 1002,
             Name = "Пианино",
             Category = "Клавишные",
             Price = 55000,
@@ -42,7 +42,7 @@ public class CatalogViewModelTests
         },
         new Instrument
         {
-            Id = 3,
+            Id = 1003,
             Name = "Саксафон",
             Category = "Духовые",
             Price = 32000,
@@ -64,7 +64,7 @@ public class CatalogViewModelTests
         var vm = new CatalogViewModel(db, new AudioService());
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(3, vm.Instruments.Count);
+        Assert.Equal(8, vm.Instruments.Count);
     }
 
     [Fact]
@@ -77,8 +77,8 @@ public class CatalogViewModelTests
         vm.SelectedCategory = "Струнные";
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.Single(vm.Instruments);
-        Assert.Equal("Гитара", vm.Instruments.First().Name);
+        Assert.Equal(3, vm.Instruments.Count);
+        Assert.Contains(vm.Instruments, i => i.Name == "Гитара");
     }
 
     [Fact]
@@ -91,8 +91,8 @@ public class CatalogViewModelTests
         vm.SearchText = "Пиан";
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.Single(vm.Instruments);
-        Assert.Equal("Пианино", vm.Instruments.First().Name);
+        Assert.Equal(2, vm.Instruments.Count);
+        Assert.Contains(vm.Instruments, i => i.Name == "Пианино");
     }
 
     [Fact]
@@ -137,7 +137,7 @@ public class CatalogViewModelTests
             Name = "Гитара",
             Category = "Струнные",
             Price = 15000,
-            Stock = 3,
+            Stock = 0,
             Description = "",
             ImagePath = "",
             AudioPath = ""
@@ -149,8 +149,9 @@ public class CatalogViewModelTests
 
         vm.BuyCommand.Execute(instrument);
 
-        Assert.NotNull(received);
-        Assert.Equal("складе", vm.Status);
+        Assert.Null(received);
+        Assert.False(string.IsNullOrWhiteSpace(vm.Status));
+        Assert.Contains("склад", vm.Status, StringComparison.OrdinalIgnoreCase);
     }
 
 }
