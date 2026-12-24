@@ -61,5 +61,52 @@ public class PurchaseViewModelTests
     }
 
     [Fact]
-    //дописать
+    public async Task ConfirmAsync_NonNumericAmount_SetsErrorStatus()
+    {
+        var (factory, db, instrument) = await SetupWithStock();
+        using var _ = factory;
+
+        var vm = new PurchaseViewModel(db, userId: 1);
+        vm.SetInstrument(instrument);
+        vm.PaymentAmount = "abc";
+
+        await vm.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.Contains("корректную", vm.Status);
+        Assert.Empty(db.Purchases);
+    }
+
+    [Fact]
+    public async Task ConfirmAsync_ZeroStock_SetErrorStatus()
+    {
+        var (factory, db, instrument) = await SetupWithStock(stock: 0);
+        using var _ = factory;
+
+        var vm = new PurchaseViewModel(db, userId: 1);
+        vm.SetInstrument(instrument);
+        vm.PaymentAmount = "15000";
+
+        await vm.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.Contains("складе",vm.Status);
+        Assert.Empty(db.Purchases);
+    }
+
+    [Fact]
+    public async Task ConfirmAsync_ValidPurchaseAndReducesStock()
+    {
+        var (factory, db, instrument) = await SetupWithStock(stock: 5);
+        using var _ = factory;
+
+        var vm = new PurchaseViewModel(db, userId: 1);
+        vm.SetInstrument(instrument);
+        vm.PaymentAmount = "20000";
+
+        await vm.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.Equal(4, instrument.Stock);
+        Assert.Single(db.Purchases);
+        Assert.Contains("CHK-", vm.ReceiptText);
+        Assert.Equal("Покупка совершена", vm.Status);
+    }
 }
