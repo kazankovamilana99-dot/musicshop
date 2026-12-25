@@ -17,7 +17,7 @@
         <DataGrid Grid.Row="1" ItemsSource="{Binding Purchases}" AutoGenerateColumns="False" IsReadOnly="False"
                 HeadersVisibility="Column" GridLinesVisibility="Horizontal" Background="White">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Дата" Binding="{Binding PurchasedAt, StringFormat='dd.MM.yyyy HH:mm'}" Width="150"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding PurchaseAt, StringFormat='dd.MM.yyyy HH:mm'}" Width="150"/>
                 <DataGridTextColumn Header="Инструмент" Binding="{Binding Instrument.Name}" Width="*"/>
                 <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat='{}{0:N0} руб.'}" Width="120"/>
                 <DataGridTextColumn Header="Чек" Binding="{Binding ReceiptNumber}" Width="150"/>
